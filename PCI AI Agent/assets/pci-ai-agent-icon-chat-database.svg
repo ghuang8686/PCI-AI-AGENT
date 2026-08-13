@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent chat bubble and database icon">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- Chat bubble -->
+  <rect x="76" y="76" width="360" height="240" rx="42" fill="none" stroke="#0B3A6E" stroke-width="18"/>
+  <path d="M180 316 L170 388 L242 316" fill="none" stroke="#0B3A6E" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Database cylinder inside bubble -->
+  <ellipse cx="256" cy="174" rx="102" ry="30" fill="#E6F0FA" stroke="#0B3A6E" stroke-width="12"/>
+  <path d="M154 174 V244 C154 260 200 274 256 274 C312 274 358 260 358 244 V174" fill="#F8FBFF" stroke="#0B3A6E" stroke-width="12"/>
+  <path d="M154 208 C154 224 200 238 256 238 C312 238 358 224 358 208" fill="none" stroke="#0F766E" stroke-width="8"/>
+  <path d="M154 238 C154 254 200 268 256 268 C312 268 358 254 358 238" fill="none" stroke="#0F766E" stroke-width="8"/>
+
+  <!-- Small AI dots -->
+  <circle cx="160" cy="120" r="7" fill="#0F766E"/>
+  <circle cx="184" cy="120" r="7" fill="#0F766E"/>
+  <circle cx="208" cy="120" r="7" fill="#0F766E"/>
+</svg>

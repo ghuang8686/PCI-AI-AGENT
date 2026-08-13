@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent shield chart icon">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- Shield outline -->
+  <path
+    d="M256 48 L404 104 V228 C404 316 346 396 256 446 C166 396 108 316 108 228 V104 Z"
+    fill="#3F1A5A"
+    stroke="#3F1A5A"
+    stroke-width="24"
+    stroke-linejoin="round"
+  />
+
+  <!-- Chart bars inside shield -->
+  <rect x="166" y="266" width="48" height="110" rx="8" fill="#FFFFFF"/>
+  <rect x="232" y="226" width="48" height="150" rx="8" fill="#E1261C"/>
+  <rect x="298" y="186" width="48" height="190" rx="8" fill="#FFFFFF"/>
+
+  <!-- Upward trend line -->
+  <polyline
+    points="154,338 220,292 286,246 352,200"
+    fill="none"
+    stroke="#E1261C"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

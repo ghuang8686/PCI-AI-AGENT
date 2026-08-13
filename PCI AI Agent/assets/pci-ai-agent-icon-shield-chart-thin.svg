@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent shield chart icon thin variant">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- Thin shield outline -->
+  <path
+    d="M256 52 L396 106 V228 C396 310 342 385 256 434 C170 385 116 310 116 228 V106 Z"
+    fill="none"
+    stroke="#0B3A6E"
+    stroke-width="16"
+    stroke-linejoin="round"
+  />
+
+  <!-- Larger bars for small-size readability -->
+  <rect x="170" y="278" width="48" height="102" rx="8" fill="#0B3A6E"/>
+  <rect x="232" y="238" width="48" height="142" rx="8" fill="#0F766E"/>
+  <rect x="294" y="194" width="48" height="186" rx="8" fill="#0B3A6E"/>
+
+  <!-- Clean trend line -->
+  <polyline
+    points="166,332 224,290 286,252 346,206"
+    fill="none"
+    stroke="#0F766E"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

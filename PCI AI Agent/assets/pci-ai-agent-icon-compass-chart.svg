@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent compass and chart icon">
+  <rect width="512" height="512" fill="#3F1A5A"/>
+
+  <!-- Compass outer ring -->
+  <circle cx="256" cy="222" r="140" fill="none" stroke="#FFFFFF" stroke-width="18"/>
+  <circle cx="256" cy="222" r="96" fill="#3F1A5A" stroke="#FFFFFF" stroke-width="10"/>
+
+  <!-- Compass needle -->
+  <path d="M256 128 L294 222 L256 316 L218 222 Z" fill="#E1261C"/>
+  <circle cx="256" cy="222" r="16" fill="#FFFFFF"/>
+
+  <!-- Direction ticks -->
+  <line x1="256" y1="70" x2="256" y2="96" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="348" x2="256" y2="374" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <line x1="104" y1="222" x2="130" y2="222" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <line x1="382" y1="222" x2="408" y2="222" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Insight chart footer -->
+  <rect x="130" y="384" width="252" height="16" rx="8" fill="#FFFFFF"/>
+  <rect x="154" y="338" width="34" height="46" rx="6" fill="#FFFFFF"/>
+  <rect x="206" y="316" width="34" height="68" rx="6" fill="#E1261C"/>
+  <rect x="258" y="292" width="34" height="92" rx="6" fill="#FFFFFF"/>
+  <rect x="310" y="268" width="34" height="116" rx="6" fill="#E1261C"/>
+</svg>

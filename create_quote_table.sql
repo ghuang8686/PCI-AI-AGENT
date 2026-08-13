@@ -1,0 +1,38 @@
+-- Drop and recreate the insurance_quotes table
+DROP TABLE IF EXISTS insurance_quotes;
+
+CREATE TABLE insurance_quotes (
+    "fileSource"                  TEXT,
+    "week"                        BIGINT,
+    "campaignCode"                TEXT,
+    "jobNumber"                   TEXT,
+    "productCode"                 TEXT,
+    "marketingPlan"               TEXT,
+    "status"                      TEXT,
+    "quoteSourceSystem"           TEXT,
+    "totalCostReport"             NUMERIC,
+    "city"                        TEXT,
+    "province"                    TEXT,
+    "postalCode"                  TEXT,
+    "combinedPolicyIndicator"     TEXT,
+    "periodStartDatetime"         TIMESTAMP,
+    "jobCreateDatetime"           TIMESTAMP,
+    "quoteUpdateDatetime"         TIMESTAMP,
+    "Producercodedescription"     TEXT,
+    "duplicateCheck"              TEXT,
+    "quotedOnlineThenCallCenter"  TEXT,
+    "duplicateFileSource"         TEXT,
+    "totalLead"                   BIGINT,
+    "totalSale"                   BIGINT,
+    "soldGWP"                     NUMERIC,
+    "originalQuoteCreateDate"     DATE,
+    "weekQuoteCreated"            BIGINT,
+    "monthQuoteCreated"           BIGINT,
+    "yearQuoteCreated"            BIGINT,
+    "FSA"                         TEXT,
+    "weekLeadSold"                BIGINT,
+    "monthLeadSold"               BIGINT,
+    "yearLeadSold"                BIGINT,
+    "policyEffectiveMonth"        BIGINT,
+    "botEmailIndicator"           TEXT
+);

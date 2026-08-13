@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent shield chart icon solid variant">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <!-- Solid shield -->
+  <path
+    d="M256 48 L406 106 V230 C406 320 347 400 256 448 C165 400 106 320 106 230 V106 Z"
+    fill="#0B3A6E"
+  />
+
+  <!-- Inner panel to create contrast -->
+  <path
+    d="M256 82 L374 128 V228 C374 298 330 360 256 402 C182 360 138 298 138 228 V128 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Bars -->
+  <rect x="174" y="282" width="40" height="90" rx="7" fill="#0B3A6E"/>
+  <rect x="234" y="244" width="40" height="128" rx="7" fill="#0F766E"/>
+  <rect x="294" y="204" width="40" height="168" rx="7" fill="#0B3A6E"/>
+
+  <!-- Arrow trend -->
+  <polyline
+    points="168,334 224,294 282,258 338,216"
+    fill="none"
+    stroke="#0F766E"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M328 214 L340 216 L338 228" fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PCI AI Agent brand color icon without text">
+  <!-- Brand purple background -->
+  <rect width="512" height="512" fill="#3F1A5A"/>
+
+  <!-- Centered red brand block -->
+  <rect x="168" y="128" width="176" height="256" rx="4" fill="#E1261C"/>
+
+  <!-- White abstract mark (text-free for small icon clarity) -->
+  <path
+    d="M182 194
+       C214 170, 252 168, 286 188
+       C300 196, 312 210, 308 226
+       C306 236, 298 243, 286 244
+       C265 246, 246 232, 226 222
+       C210 214, 194 210, 182 214
+       M224 204
+       C242 226, 242 254, 232 278
+       M260 192
+       C270 214, 270 244, 258 272"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
