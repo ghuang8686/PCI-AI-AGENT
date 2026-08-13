@@ -1,7 +1,6 @@
-import json
 import logging
 import re
-import psycopg2
+from google.cloud import bigquery
 from mcp.server.mcpserver import MCPServer
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -10,15 +9,13 @@ import uvicorn
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 logger = logging.getLogger(__name__)
 
-server = MCPServer("postgres-agent")
+server = MCPServer("bigquery-agent")
 
-DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "database": "poc_db",
-    "user": "postgres",
-    "password": "testpass",
-}
+BQ_PROJECT = "pci-prod-pds"
+BQ_DATASET = "PCI_AI_AGENT"
+
+# Uses Application Default Credentials (run: gcloud auth application-default login)
+bq_client = bigquery.Client(project=BQ_PROJECT)
 
 # Keep this allowlist small and explicit. Add new tables here as you grow.
 ALLOWED_TABLES = {
@@ -42,16 +39,10 @@ FORBIDDEN_KEYWORDS = {
 
 def _extract_referenced_tables(sql: str) -> set[str]:
     """Extract table names from FROM/JOIN clauses for allowlist checks."""
-    # Supports optional schema prefix, quoted identifiers, and aliases.
-    pattern = r'\b(?:FROM|JOIN)\s+((?:"?[a-zA-Z_][a-zA-Z0-9_]*"?\.)?"?[a-zA-Z_][a-zA-Z0-9_]*"?)'
+    # Handles plain names and backtick-quoted BigQuery names (project.dataset.table)
+    pattern = r'\b(?:FROM|JOIN)\s+`?(?:[a-zA-Z0-9_-]+\.)?(?:[a-zA-Z0-9_]+\.)?([a-zA-Z0-9_]+)`?'
     matches = re.findall(pattern, sql, flags=re.IGNORECASE)
-    tables: set[str] = set()
-    for token in matches:
-        # Keep only the table part if schema-qualified.
-        table_part = token.split(".")[-1]
-        table_name = table_part.replace('"', '').lower()
-        tables.add(table_name)
-    return tables
+    return {m.lower() for m in matches}
 
 
 def validate_sql(sql: str) -> None:
@@ -69,7 +60,7 @@ def validate_sql(sql: str) -> None:
         raise ValueError("Only read-only SELECT queries are allowed")
 
     for keyword in FORBIDDEN_KEYWORDS:
-        if re.search(rf"\\b{keyword}\\b", upper_sql):
+        if re.search(rf"\b{keyword}\b", upper_sql):
             raise ValueError(f"Forbidden SQL keyword detected: {keyword}")
 
     referenced_tables = _extract_referenced_tables(statement)
@@ -82,52 +73,33 @@ def validate_sql(sql: str) -> None:
             "Disallowed table(s): " + ", ".join(disallowed_tables)
         )
 
-def get_db():
-    """Get a PostgreSQL connection."""
-    return psycopg2.connect(**DB_CONFIG)
-
 @server.tool()
 async def list_tables() -> list[str]:
-    """List all tables in the database."""
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("""
-        SELECT table_name FROM information_schema.tables
-        WHERE table_schema = 'public'
-    """)
-    tables = [row[0] for row in cur.fetchall()]
-    conn.close()
-    return tables
+    """List all available tables."""
+    return sorted(ALLOWED_TABLES)
 
 @server.tool()
 async def describe_table(table_name: str) -> dict:
     """Describe columns and types for a table."""
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("""
-        SELECT column_name, data_type FROM information_schema.columns
-        WHERE table_name = %s AND table_schema = 'public'
-    """, (table_name,))
-    columns = {row[0]: row[1] for row in cur.fetchall()}
-    conn.close()
-    if not columns:
+    if table_name.lower() not in ALLOWED_TABLES:
         raise ValueError(f"Table '{table_name}' not found")
+    table_ref = f"{BQ_PROJECT}.{BQ_DATASET}.{table_name}"
+    table = bq_client.get_table(table_ref)
+    columns = {field.name: field.field_type for field in table.schema}
     return {"table": table_name, "columns": columns}
 
 @server.tool()
 async def query_database(sql: str) -> list[dict]:
-    """Execute a read-only SQL SELECT query."""
+    """Execute a read-only SQL SELECT query against BigQuery."""
     validate_sql(sql)
-    conn = get_db()
-    cur = conn.cursor()
     try:
-        cur.execute(sql)
-        cols = [desc[0] for desc in cur.description]
-        results = [dict(zip(cols, row)) for row in cur.fetchall()]
-        conn.close()
+        # Default dataset lets the AI use unqualified table names like `insurance_quotes`
+        job_config = bigquery.QueryJobConfig(
+            default_dataset=f"{BQ_PROJECT}.{BQ_DATASET}"
+        )
+        results = [dict(row) for row in bq_client.query(sql, job_config=job_config).result()]
         return results
     except Exception as e:
-        conn.close()
         raise ValueError(f"Query failed: {str(e)}")
 
 if __name__ == "__main__":
