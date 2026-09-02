@@ -17,10 +17,16 @@ BQ_DATASET = "PCI_AI_AGENT"
 # Uses Application Default Credentials (run: gcloud auth application-default login)
 bq_client = bigquery.Client(project=BQ_PROJECT)
 
-# Keep this allowlist small and explicit. Add new tables here as you grow.
+# Keep these allowlists small and explicit. Add assets here as you grow.
 ALLOWED_TABLES = {
     "insurance_quotes", "insurance_policies", "insurance_customers"
 }
+
+ALLOWED_TABLE_FUNCTIONS = {
+    "fn_renewal_waterfall"
+}
+
+ALLOWED_SQL_ASSETS = ALLOWED_TABLES | ALLOWED_TABLE_FUNCTIONS
 
 FORBIDDEN_KEYWORDS = {
     "INSERT",
@@ -67,7 +73,7 @@ def validate_sql(sql: str) -> None:
     if not referenced_tables:
         raise ValueError("Query must reference at least one allowed table")
 
-    disallowed_tables = sorted(t for t in referenced_tables if t not in ALLOWED_TABLES)
+    disallowed_tables = sorted(t for t in referenced_tables if t not in ALLOWED_SQL_ASSETS)
     if disallowed_tables:
         raise ValueError(
             "Disallowed table(s): " + ", ".join(disallowed_tables)
